@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Selamat Ulang Tahun 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      background: pink;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      color: white;
+      animation: fade 1.5s;
+    }
+    .slide.active {
+      display: flex;
+    }
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 5s linear infinite;
+    }
+    @keyframes float {
+      from {bottom: -50px; opacity: 1;}
+      to {bottom: 110%; opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="slide active">🎂 Selamat Ulang Tahun 🎂</div>
+<div class="slide">💖 Semoga Sehat & Bahagia 💖</div>
+<div class="slide">🎁 Panjang Umur 🎁</div>
+<div class="slide">🌸 Doa Terbaik Untukmu 🌸</div>
+
+<script>
+  let slides = document.querySelectorAll('.slide');
+  let index = 0;
+
+  setInterval(() => {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+  }, 3000);
+
+  setInterval(() => {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💗';
+    heart.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 500);
+</script>
+
+</body>
+</html>
+
+Add birthday slide
